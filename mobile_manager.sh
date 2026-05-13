@@ -335,9 +335,41 @@ wipe_device() {
     read -p "Type  YES  to proceed: " C2
     [ "$C2" != "YES" ] && echo "Cancelled." && exit 0
 
-    echo -e "\n${RED}Sending factory reset command to device...${NC}"
-    adb shell am broadcast -a android.intent.action.MASTER_CLEAR
-    echo -e "${GREEN}✔ Factory reset initiated. Device will reboot and wipe.${NC}"
+    echo -e "\n${CYAN}Rebooting phone into Recovery Mode...${NC}"
+    sleep 1
+    adb reboot recovery
+
+    echo -e "\n${CYAN}${BOLD}╔══════════════════════════════════════════════════╗${NC}"
+    echo -e "${CYAN}${BOLD}║       PHONE IS REBOOTING TO RECOVERY MODE        ║${NC}"
+    echo -e "${CYAN}${BOLD}╚══════════════════════════════════════════════════╝${NC}"
+    echo ""
+    echo -e "${YELLOW}Wait for your phone screen to show the Recovery Menu${NC}"
+    echo -e "${YELLOW}then follow these steps:${NC}"
+    echo ""
+    echo -e "  ${BOLD}Step 1${NC} — Press ${BOLD}Volume Down${NC} to scroll to"
+    echo -e "           ${RED}\"Wipe data/factory reset\"${NC}"
+    echo ""
+    echo -e "  ${BOLD}Step 2${NC} — Press ${BOLD}Power button${NC} to select it"
+    echo ""
+    echo -e "  ${BOLD}Step 3${NC} — Press ${BOLD}Volume Down${NC} to scroll to"
+    echo -e "           ${RED}\"Yes\"${NC}  or  ${RED}\"Factory reset\"${NC}"
+    echo ""
+    echo -e "  ${BOLD}Step 4${NC} — Press ${BOLD}Power button${NC} to confirm"
+    echo ""
+    echo -e "  ${BOLD}Step 5${NC} — Wait for wipe to finish"
+    echo ""
+    echo -e "  ${BOLD}Step 6${NC} — Press ${BOLD}Volume Down${NC} to go to"
+    echo -e "           ${GREEN}\"Reboot system now\"${NC}"
+    echo ""
+    echo -e "  ${BOLD}Step 7${NC} — Press ${BOLD}Power button${NC} to reboot"
+    echo ""
+    echo -e "${DIM}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+    echo -e "${DIM}TIP: If you see a 'No command' screen with an Android${NC}"
+    echo -e "${DIM}     logo — hold Power + Volume Up together for 3 sec${NC}"
+    echo -e "${DIM}     to get to the recovery menu${NC}"
+    echo -e "${DIM}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
+    echo ""
+    echo -e "${GREEN}✔ Recovery reboot command sent to your phone.${NC}"
 }
 
 # ============================================
